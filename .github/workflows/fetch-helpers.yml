@@ -1,12 +1,11 @@
 name: fetch-helpers
+# Manual only: run this from the Actions tab if you ever need to re-download the two helper scripts.
 on:
-  push:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   fetch:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
